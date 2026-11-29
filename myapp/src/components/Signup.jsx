@@ -14,7 +14,7 @@ const Signup = () => {
     e.preventDefault();
 
     try {
-     const res = await axios.post(`${process.env.REACT_APP_API_URL}/api/users/login`, {
+     const res = await axios.post(`${process.env.REACT_APP_API_URL}/api/users/signup`, {
         name,
         email,
         password
