@@ -34,7 +34,7 @@ const [audioObj, setAudioObj] = useState(null);
 const fetchTasks = async () => {
   const email = localStorage.getItem('email');
   try {
-    const res = await axios.get(`http://localhost:5000/api/tasks?email=${email}`);
+    const res = await axios.get(`${process.env.REACT_APP_API_URL}/api/tasks?email=${email}`);
     setTasks(res.data);
   } catch (err) {
     console.error("Failed to fetch tasks:", err);
@@ -46,7 +46,7 @@ const handleAddTask = async () => {
   const email = localStorage.getItem('email');
   if (newTask.trim() === "") return;
   try {
-    const res = await axios.post("http://localhost:5000/api/tasks", {
+    const res = await axios.post(`${process.env.REACT_APP_API_URL}/api/tasks`, {
       email,
       text: newTask
     });
@@ -60,7 +60,7 @@ const handleAddTask = async () => {
 // ✅ Delete task
 const handleDeleteTask = async (id) => {
   try {
-    await axios.delete(`http://localhost:5000/api/tasks/${id}`);
+    await axios.delete(`${process.env.REACT_APP_API_URL}/api/tasks/${id}`);
     setTasks(tasks.filter(task => task._id !== id));
   } catch (err) {
     console.error("Failed to delete task:", err);
@@ -70,7 +70,7 @@ const handleDeleteTask = async (id) => {
 // ✅ Toggle checkbox
 const handleToggleComplete = async (id) => {
   try {
-    const res = await axios.put(`http://localhost:5000/api/tasks/${id}/toggle`);
+    const res = await axios.put(`${process.env.REACT_APP_API_URL}/api/tasks/${id}/toggle`);
     const updated = tasks.map(task =>
       task._id === id ? { ...task, completed: res.data.completed } : task
     );
@@ -113,7 +113,7 @@ useEffect(() => {
   const email = localStorage.getItem('email');
 
   try {
-    const res = await axios.post('http://localhost:5000/api/mood', {
+    const res = await axios.post(`${process.env.REACT_APP_API_URL}/api/mood`, {
       mood: selectedMood,
       email
     });
@@ -133,7 +133,7 @@ useEffect(() => {
   if (!email) return;
 
     try {
-    const res = await axios.get(`http://localhost:5000/api/mood/history?email=${email}`); // ← Attach email
+    const res = await axios.get(`${process.env.REACT_APP_API_URL}/api/mood/history?email=${email}`); // ← Attach email
     setMoodHistory(res.data);
   } catch (error) {
     console.error('Failed to fetch mood history:', error);
@@ -144,12 +144,14 @@ const handleClearHistory = async () => {
   const email = localStorage.getItem('email');
 
   try {
-    await axios.delete(`http://localhost:5000/api/mood/history?email=${email}`);
+    await axios.delete(`${process.env.REACT_APP_API_URL}/api/mood/history?email=${email}`);
     setMoodHistory([]); // Update UI
   } catch (error) {
     console.error('Failed to clear mood history:', error);
   }
 };
+
+
 
   useEffect(() => {
     fetchMoodHistory();
