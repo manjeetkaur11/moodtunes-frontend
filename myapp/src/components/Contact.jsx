@@ -20,7 +20,7 @@ const Contact = () => {
     e.preventDefault();
 
     try {
-      await axios.post("http://localhost:5000/api/contact", {
+      await axios.post(`${process.env.REACT_APP_API_URL}/api/contact`, {
         name: formData.name,
         email: formData.email,
         message: formData.message
